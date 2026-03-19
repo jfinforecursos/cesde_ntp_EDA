@@ -15,10 +15,41 @@ Al finalizar, puedes previsualizar tu reporte consolidado.
 
 st.divider()
 
+RESPUESTA_CONTEXTO = (
+    "El dataset trata sobre la accidentalidad vial reportada en municipios de Antioquia "
+    "con convenio con la Gerencia de Seguridad Vial. Su origen es institucional y cada "
+    "registro representa un evento de transito con variables de contexto, localizacion y victimas. "
+    "Su proposito es apoyar el Analisis Exploratorio de Datos para identificar patrones y orientar "
+    "decisiones de prevencion."
+)
+
+RESPUESTA_CALIDAD = (
+    "El dataset tiene 846 registros y 21 columnas, con 0 valores nulos y 0 duplicados exactos. "
+    "La principal necesidad de limpieza no esta en faltantes, sino en estandarizacion: aparecen "
+    "categorias como NO REPORTA y NO REPORTADO, diferencias de mayusculas/minusculas "
+    "(NORMAL/Normal, LLUVIA/Lluvia) y algunos caracteres con codificacion inconsistente."
+)
+
+RESPUESTA_HALLAZGOS = (
+    "La clase de accidente mas frecuente es CHOQUE con 638 casos (75.41%). En gravedad, "
+    "predomina h con 444 casos (52.48%), seguida de d con 342 (40.43%) y m con 60 (7.09%). "
+    "El clima mas frecuente es NORMAL (85.11%) y el area predominante es RURAL (56.15%). "
+    "En municipio, el valor mas repetido es NO REPORTA (42.43%), y excluyendolo destacan "
+    "AMAGA, FREDONIA y GUARNE."
+)
+
+RESPUESTA_CONCLUSION = (
+    "El mensaje principal es que la accidentalidad reportada se concentra en choques, con mayor "
+    "presencia en zona rural y en clima normal. La base es util y consistente para EDA inicial, "
+    "pero requiere estandarizacion de categorias y mejora en datos no reportados para fortalecer "
+    "conclusiones territoriales y de gestion vial."
+)
+
 with st.container():
     st.header("1. Identificacion y contexto")
     contexto = st.text_area(
         "¿De qué se trata el dataset? (Deducción del origen, tema y propósito)",
+        value=RESPUESTA_CONTEXTO,
         placeholder="Ej: El dataset trata sobre accidentes de tránsito en Antioquia durante el año 2023...",
         height=150
     )
@@ -26,6 +57,7 @@ with st.container():
     st.header("2. Calidad de los datos")
     calidad = st.text_area(
         "¿Qué encontraste sobre los datos faltantes y la limpieza?",
+        value=RESPUESTA_CALIDAD,
         placeholder="Ej: Se observó que la columna 'Causa' tiene un 20% de nulos, lo cual podría sesgar...",
         height=150
     )
@@ -33,6 +65,7 @@ with st.container():
     st.header("3. Hallazgos estadisticos clave")
     estadisticas = st.text_area(
         "Interpretación de los números y categorías principales (Medias, modas, etc.)",
+        value=RESPUESTA_HALLAZGOS,
         placeholder="Ej: La mayoría de incidentes ocurren en el municipio de Medellín (Moda) con un promedio diario de...",
         height=150
     )
@@ -40,6 +73,7 @@ with st.container():
     st.header("4. Conclusion final")
     conclusion = st.text_area(
         "¿Cuál es el mensaje principal que nos dan estos datos?",
+        value=RESPUESTA_CONCLUSION,
         placeholder="Ej: El dataset revela una alta concentración de eventos en áreas urbanas...",
         height=100
     )
